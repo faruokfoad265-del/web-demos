@@ -77,8 +77,8 @@
 
   [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   [data-rv].in{opacity:1;transform:none}
-  [data-mask]{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1)}
-  [data-mask].in{clip-path:inset(0 0 0 0)}
+  .row__media{opacity:0;transform:scale(.985);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .row.in .row__media{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){ [data-rv],[data-mask]{transition-duration:1.8s} }
 </style>
 </head>
@@ -103,7 +103,7 @@
 
 <div class="work" id="work">
   <article class="row" data-rv>
-    <div class="row__media" data-mask><img src="https://faruokfoad265-del.github.io/samt-coffee/1-g1.jpg" alt="SAMT coffee storefront"></div>
+    <div class="row__media"><img src="https://faruokfoad265-del.github.io/samt-coffee/1-g1.jpg" alt="SAMT coffee storefront"></div>
     <div>
       <span class="row__tag">01 · Coffee</span>
       <p class="row__no">SAMT</p>
@@ -114,7 +114,7 @@
   </article>
 
   <article class="row" data-rv>
-    <div class="row__media" data-mask><img src="https://faruokfoad265-del.github.io/atelier-noir/3-f1.jpg" alt="ATELIER NOIR fashion storefront"></div>
+    <div class="row__media"><img src="https://faruokfoad265-del.github.io/atelier-noir/3-f1.jpg" alt="ATELIER NOIR fashion storefront"></div>
     <div>
       <span class="row__tag">02 · Fashion</span>
       <p class="row__no">ATELIER NOIR</p>
@@ -125,7 +125,7 @@
   </article>
 
   <article class="row" data-rv>
-    <div class="row__media" data-mask><img src="https://faruokfoad265-del.github.io/qamar/img/1-hero.jpg" alt="QAMAR restaurant storefront"></div>
+    <div class="row__media"><img src="https://faruokfoad265-del.github.io/qamar/img/1-hero.jpg" alt="QAMAR restaurant storefront"></div>
     <div>
       <span class="row__tag">03 · Restaurant</span>
       <p class="row__no">QAMAR</p>
@@ -165,7 +165,7 @@
 <script>
 (function(){
   var nav=document.getElementById('nav'), prog=document.getElementById('prog'), lastY=0, ticking=false;
-  var els=[].slice.call(document.querySelectorAll('[data-rv],[data-mask]'));
+  var els=[].slice.call(document.querySelectorAll('[data-rv]'));
   var io=new IntersectionObserver(function(en){
     en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   },{rootMargin:'0px 0px -10% 0px',threshold:.12});
